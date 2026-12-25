@@ -1,145 +1,894 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Your Solution - Services</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f8fa;
+            color: #222;
+        }
+
+
+        /* ================= MAIN SECTION ================= */
+
+        .services {
+            width: 100%;
+            padding: 40px 50px;
+        }
+
+
+        /* ================= WEBSITE TITLE ================= */
+
+        .website-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .website-title h1 {
+            font-size: 32px;
+            color: #2864c7;
+            margin-bottom: 5px;
+        }
+
+        .website-title p {
+            font-size: 15px;
+            color: #777;
+        }
+
+
+        /* ================= SERVICES GRID ================= */
+
+        .services-grid {
+            max-width: 1300px;
+            margin: auto;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+
+        /* ================= SERVICE CARD ================= */
+
+        .service-card {
+            background-color: white;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+
+            border: 1px solid #e5e5e5;
+
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+
+            transition: 0.3s;
+        }
+
+
+        .service-card:hover {
+            transform: translateY(-5px);
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+
+        /* ================= IMAGE ================= */
+
+        .image-box {
+            width: 100%;
+            height: 210px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+
+        /* ================= RATING ================= */
+
+        .rating {
+            position: absolute;
+
+            top: 10px;
+            right: 10px;
+
+            background-color: white;
+
+            padding: 6px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+
+        /* ================= CARD CONTENT ================= */
+
+        .card-content {
+            padding: 18px;
+        }
+
+
+        .card-content h2 {
+            font-size: 19px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .card-content p {
+            font-size: 14px;
+
+            color: #666;
+
+            line-height: 1.5;
+
+            min-height: 45px;
+        }
+
+
+        /* ================= BOTTOM ================= */
+
+        .card-bottom {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-top: 20px;
+        }
+
+
+        /* ================= PRICE ================= */
+
+        .price small {
+            display: block;
+
+            color: #777;
+
+            font-size: 11px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .price strong {
+            font-size: 21px;
+        }
+
+
+        /* ================= BOOK BUTTON ================= */
+
+        .book-btn {
+            display: inline-block;
+
+            text-decoration: none;
+
+            background-color: #2864c7;
+
+            color: white;
+
+            padding: 10px 20px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+
+        .book-btn:hover {
+            background-color: #174b9e;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background-color: #2864c7;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+
+            margin-top: 30px;
+        }
+
+
+        footer h3 {
+            font-size: 17px;
+
+            margin-bottom: 5px;
+        }
+
+
+        footer p {
+            font-size: 12px;
+        }
+
+
+        /* ================= TABLET ================= */
+
+        @media (max-width: 1000px) {
+
+            .services {
+                padding: 35px 25px;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* ================= MOBILE PHONE ================= */
+
+        @media (max-width: 600px) {
+
+            .services {
+                width: 100%;
+
+                padding: 25px 12px;
+            }
+
+
+            /* TITLE */
+
+            .website-title {
+                margin-bottom: 25px;
+            }
+
+
+            .website-title h1 {
+                font-size: 25px;
+            }
+
+
+            .website-title p {
+                font-size: 13px;
+            }
+
+
+            /* ONE CARD PER ROW */
+
+            .services-grid {
+                width: 100%;
+
+                grid-template-columns: 1fr;
+
+                gap: 18px;
+            }
+
+
+            /* CARD */
+
+            .service-card {
+                width: 100%;
+
+                border-radius: 10px;
+            }
+
+
+            /* IMAGE */
+
+            .image-box {
+                width: 100%;
+
+                height: 180px;
+            }
+
+
+            .image-box img {
+                width: 100%;
+
+                height: 100%;
+
+                object-fit: cover;
+            }
+
+
+            /* RATING */
+
+            .rating {
+                font-size: 11px;
+
+                padding: 5px 8px;
+
+                top: 8px;
+
+                right: 8px;
+            }
+
+
+            /* CONTENT */
+
+            .card-content {
+                padding: 15px;
+            }
+
+
+            .card-content h2 {
+                font-size: 18px;
+
+                margin-bottom: 7px;
+            }
+
+
+            .card-content p {
+                font-size: 13px;
+
+                line-height: 1.5;
+
+                min-height: auto;
+            }
+
+
+            /* PRICE AND BUTTON */
+
+            .card-bottom {
+                margin-top: 16px;
+            }
+
+
+            .price small {
+                font-size: 10px;
+            }
+
+
+            .price strong {
+                font-size: 19px;
+            }
+
+
+            .book-btn {
+                font-size: 13px;
+
+                padding: 9px 16px;
+            }
+
+
+            /* FOOTER */
+
+            footer {
+                margin-top: 20px;
+
+                padding: 20px 10px;
+            }
+
+        }
+
+    </style>
+
 </head>
-<style>
-    *{
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    body {
-        font-family: sans-serif;
-        line-height: 1.6;
-        color: #333;
-        background-color: white;
-    }
-
-    header {
-        background: white;
-        padding: 20px 40px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        box-shadow: 0 2px 5px black;
-    }
-
-    .Nothing {
-        background: linear-gradient(blue), url("https://via.placeholder.com/1200x400") no-repeat center center/cover;
-        color: white;
-        padding: 40px 40px;
-        text-align: center;
-    }
-
-    .services {
-        padding: 60px 40px;
-        text-align: center;
-    }
-
-    .services h4 {
-        padding: 5px;
-        margin: 10px;
-        text-align: center;
-        font-weight: 1000px;
-        font-size: larger;
-        font-weight: bold;
-        background-color:lightblue;
-    }
-
-    .services h2 {
-        font-size: 2rem;
-        margin-bottom: 40px;
-        text-align: center;
-    }
-
-    .services-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 25px;
-    }
-
-    .services-card {
-        background: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 2px 10px  black;
-        transition: transform 0.3s ease;
-    }
-
-    .setvices-card:hover {
-        transform: translateY(-5px);
-    }
-
-    .services-card img {
-        width: 100%;
-        height: auto;
-        border-radius: 8px;
-        margin-bottom: 15px;
-    }
-
-    .services-card h3 {
-        font-size: 1.2rem;
-    }
-
-    footer {
-        background-color: blue;
-        color: white;
-        text-align: center;
-        padding: 20px 0px;
-        margin-top: 40px;
-    }
 
 
-</style>
 <body>
-    <section class="Nothing">
-        <h1><b>Your Solution</b></h1>
-        <h2>Our Services</h2>
-    </section>
+
+
+    <!-- ================= SERVICES ================= -->
+
     <section class="services">
-        <h4>Home Repair & Installation</h4>
+
+
+        <!-- TITLE -->
+
+        <div class="website-title">
+
+            <h1>Your Solution</h1>
+
+            <p>
+                Professional home services at your doorstep
+            </p>
+
+        </div>
+
+
+        <!-- ================= SERVICE CARDS ================= -->
+
         <div class="services-grid">
-        <div class="service-card">
-            <img src="gulshan.jpg" alt="Electrican">
-            <h3>Electrican</h3>
-            <a href="TOGO.html">Book your services now</a>
+
+
+            <!-- CARD 1 -->
+
+            <div class="service-card">
+
+                <div class="image-box">
+
+                    <img src="Image/Nothing.jpeg"
+                         alt="Home Cleaning">
+
+                    <div class="rating">
+                        ⭐ 4.9 (320)
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h2>
+                        Full Home Deep Cleaning
+                    </h2>
+
+                    <p>
+                        Deep sanitation, floor scrubbing,
+                        kitchen and washroom intensive cleaning.
+                    </p>
+
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+
+                            <small>
+                                Starting at
+                            </small>
+
+                            <strong>
+                                ₹1,499
+                            </strong>
+
+                        </div>
+
+
+                        <a href="TOGO.html"
+                           class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 2 -->
+
+            <div class="service-card">
+
+                <div class="image-box">
+
+                    <img src="Image/Plumbing1.jpeg"
+                         alt="Plumbing">
+
+                    <div class="rating">
+                        ⭐ 4.8 (210)
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h2>
+                        Plumbing Repair & Fitting
+                    </h2>
+
+                    <p>
+                        Tap leakages, pipe repair,
+                        blockage clearance and bathroom installations.
+                    </p>
+
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+
+                            <small>
+                                Starting at
+                            </small>
+
+                            <strong>
+                                ₹299
+                            </strong>
+
+                        </div>
+
+
+                        <a href="TOGO.html"
+                           class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 3 -->
+
+            <div class="service-card">
+
+                <div class="image-box">
+
+                    <img src="Image/AC1.png"
+                         alt="AC Repair">
+
+                    <div class="rating">
+                        ⭐ 4.9 (512)
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h2>
+                        AC Repair & Servicing
+                    </h2>
+
+                    <p>
+                        AC servicing, gas top-up,
+                        filter cleaning and cooling inspection.
+                    </p>
+
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+
+                            <small>
+                                Starting at
+                            </small>
+
+                            <strong>
+                                ₹499
+                            </strong>
+
+                        </div>
+
+
+                        <a href="TOGO.html"
+                           class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 4 -->
+
+            <div class="service-card">
+
+                <div class="image-box">
+
+                    <img src="Image/Electrician1.jpeg"
+                         alt="Electrician">
+
+                    <div class="rating">
+                        ⭐ 4.7 (180)
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h2>
+                        Electrician Services
+                    </h2>
+
+                    <p>
+                        Switch repair, wiring, fan installation
+                        and electrical maintenance.
+                    </p>
+
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+
+                            <small>
+                                Starting at
+                            </small>
+
+                            <strong>
+                                ₹249
+                            </strong>
+
+                        </div>
+
+
+                        <a href="TOGO.html"
+                           class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 5 -->
+
+            <div class="service-card">
+
+                <div class="image-box">
+
+                    <img src="Image/Salon1.jpeg"
+                         alt="Salon">
+
+                    <div class="rating">
+                        ⭐ 4.8 (145)
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h2>
+                        Salon At Home
+                    </h2>
+
+                    <p>
+                        Professional salon and beauty
+                        services at your doorstep.
+                    </p>
+
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+
+                            <small>
+                                Starting at
+                            </small>
+
+                            <strong>
+                                ₹399
+                            </strong>
+
+                        </div>
+
+
+                        <a href="TOGO.html"
+                           class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CARD 6 -->
+
+            <div class="service-card">
+
+                <div class="image-box">
+
+                    <img src="Image/CAR1.png"
+                         alt="Car Repair">
+
+                    <div class="rating">
+                        ⭐ 4.9 (230)
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h2>
+                        Car Repair & Service
+                    </h2>
+
+                    <p>
+                        Car cleaning, repair,
+                        maintenance and inspection services.
+                    </p>
+
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+
+                            <small>
+                                Starting at
+                            </small>
+
+                            <strong>
+                                ₹599
+                            </strong>
+
+                        </div>
+
+
+                        <a href="TOGO.html"
+                           class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 7 -->
+
+            <div class="service-card">
+
+                <div class="image-box">
+
+                    <img src="Image/Pastcontrol1.png"
+                         alt="Pastcontrol">
+
+                    <div class="rating">
+                        ⭐ 4.9 (230)
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h2>
+                        Pastcontrol
+                    </h2>
+
+                    <p>
+                        Car cleaning, repair,
+                        maintenance and inspection services.
+                    </p>
+
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+
+                            <small>
+                                Starting at
+                            </small>
+
+                            <strong>
+                                ₹599
+                            </strong>
+
+                        </div>
+
+
+                        <a href="TOGO.html"
+                           class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="service-card">
+
+                <div class="image-box">
+
+                    <img src="Image/Panting1.jpeg"
+                         alt="Painting">
+
+                    <div class="rating">
+                        ⭐ 4.9 (230)
+                    </div>
+
+                </div>
+
+
+                <div class="card-content">
+
+                    <h2>
+                        Painting
+                    </h2>
+
+                    <p>
+                        Painting and giving the best texture to 
+                        your house inspection services.
+                    </p>
+
+
+                    <div class="card-bottom">
+
+                        <div class="price">
+
+                            <small>
+                                Starting at
+                            </small>
+
+                            <strong>
+                                ₹599
+                            </strong>
+
+                        </div>
+
+
+                        <a href="TOGO.html"
+                           class="book-btn">
+                            Book Now
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            
+
+
         </div>
 
-        <div class="service-grid">
-            <img src="" alt="plumber">
-            <h3>plumber</h3>
-            <a href="TOGO.html">Book your services now</a>
-        </div>
-        
-        <div class="service-grid">
-            <img src="" alt="Carpenter">
-            <h3>Carpanter</h3>
-            <a href="TOGO.html">Book your services now</a>
-        </div>
-
-        <div class="service-grid">
-            <img src="" alt="Furniture Assembler">
-            <h3>Furniture Assembler</h3>
-            <a href="TOGO.html">Book your services now</a>
-        </div>
-
-        <div class="service-grid">
-            <img src="" alt="Switchboard Assembler">
-            <h3>Switchboard Assembler</h3>
-            <a href="TOGO.html">Book your services now</a>
-        </div>
-
-        <div class="service-grid">
-            <img src="" alt="Kitchen Appliances Assembler">
-            <h3>Kitchen Appliances Assembler</h3>
-            <a href="TOGO.html">Book your services now</a>
-        </div>
-
-    </div>
     </section>
+
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <h3>Your Solution</h3>
+
+        <p>
+            Reliable home services at your doorstep.
+        </p>
+
+    </footer>
+
+
 </body>
+
 </html>

@@ -171,17 +171,19 @@
             <a href="#">Forgot Password?</a>
         </div>
 
-        <button class="login-btn">
-            Login
-        </button>
+       <input type="submit" value="Login" class="login-btn">
 
     </form>
+     
+     <button class="login-btn">
+        <a href="Your.html"></a>
+    </button>
 
     <div id="message"></div>
 
     <div class="signup">
         Don't have an account?
-        <a href="#">Sign Up</a>
+        <a href="tool/Signup.html">Sign Up</a>
     </div>
 
 </div>
@@ -225,7 +227,7 @@ document.getElementById("loginForm").addEventListener("submit",function(e){
     message.innerHTML="Login successful!";
 
     // Example:
-    // window.location.href="dashboard.html";
+    window.location.href="Your.html";
 
 });
 

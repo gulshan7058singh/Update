@@ -1,110 +1,780 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>User Information Form</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f7f8;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    .form-container {
-      background-color: #fff;
-      padding: 30px 40px;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      width: 400px;
-    }
+    <title>Your Solution - Book Service</title>
 
-    .form-container h2 {
-      text-align: center;
-      margin-bottom: 25px;
-      color: #333;
-    }
+    <style>
 
-    .form-group {
-      margin-bottom: 20px;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .form-group label {
-      display: block;
-      margin-bottom: 8px;
-      color: #555;
-    }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #202124;
+        }
 
-    .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      font-size: 16px;
-      box-sizing: border-box;
-    }
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
 
-    .form-group textarea {
-      resize: vertical;
-    }
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
 
-    .submit-btn {
-      width: 100%;
-      background-color: #007BFF;
-      color: white;
-      border: none;
-      padding: 12px;
-      font-size: 16px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+        /* =========================
+           TOP HEADER
+        ========================= */
 
-    .submit-btn:hover {
-      background-color: #808080;
-    }
-  </style>
+        .top {
+            margin-bottom: 25px;
+        }
+
+        .top h1 {
+            font-size: 30px;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .top p {
+            color: #667085;
+            font-size: 15px;
+        }
+
+        /* =========================
+           MAIN GRID
+        ========================= */
+
+        .booking-area {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* =========================
+           FORM CARD
+        ========================= */
+
+        .form-card {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .service-heading {
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .service-heading h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .service-heading p {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Price */
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0f6ff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .price-row span:first-child {
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .price {
+            color: #1264d6;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #344054;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #d9dee7;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1769e0;
+            box-shadow: 0 0 0 3px rgba(23,105,224,0.10);
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .book-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #1769e0;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            background: #0e56bd;
+        }
+
+        .book-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* =========================
+           RIGHT SIDE
+        ========================= */
+
+        .side-card {
+            background: white;
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .side-card h2 {
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        /* Service information */
+
+        .info-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .icon {
+            width: 45px;
+            height: 45px;
+            min-width: 45px;
+            background: #eaf2ff;
+            color: #1769e0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 21px;
+        }
+
+        .info-box h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .info-box p {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           TRUST SECTION
+        ========================= */
+
+        .trust {
+            margin-top: 25px;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .trust h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .trust p {
+            font-size: 13px;
+            color: #667085;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        /* =========================
+           SUCCESS MESSAGE
+        ========================= */
+
+        .success {
+            display: none;
+            background: #e8f7ed;
+            color: #16733c;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #98a2b3;
+            font-size: 13px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 750px) {
+
+            .container {
+                width: 94%;
+                margin: 20px auto;
+            }
+
+            .top h1 {
+                font-size: 24px;
+            }
+
+            .booking-area {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card,
+            .side-card {
+                padding: 20px;
+            }
+
+            .service-heading h2 {
+                font-size: 21px;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .price {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .top h1 {
+                font-size: 21px;
+            }
+
+            .form-card,
+            .side-card {
+                padding: 16px;
+            }
+
+            input,
+            select,
+            textarea {
+                font-size: 14px;
+                padding: 12px;
+            }
+
+            .book-btn {
+                font-size: 15px;
+            }
+        }
+
+    </style>
 </head>
+
+
 <body>
-  <div class="form-container">
-    <h2>Booking Information</h2>
-    <form>
-      <div class="form-group">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
-      </div>
 
-      <div class="form-group">
-        <label for="phone">Phone Number:</label>
-        <input type="tel" id="phone" name="phone" placeholder="E.g. 9876543210" pattern="[0-9]{10}" required />
-      </div>
+<div class="container">
 
-      <div class="form-group">
-        <label for="address">Address:</label>
-        <textarea id="address" name="address" rows="3" placeholder="Enter your address" required></textarea>
-      </div>
+    <!-- PAGE HEADING -->
 
-      <div class="form-group">
-        <label for="pincode">Pincode:</label>
-        <input type="text" id="pincode" name="pincode" placeholder="E.g. 560001" pattern="[0-9]{6}" required />
-      </div>
+    <div class="top">
 
-      <div class="form-group">
-        <label for="nearby">Nearby Landmark:</label>
-        <input type="text" id="nearby" name="nearby" placeholder="E.g. Near City Mall" />
-      </div>
+        <h1>Book Your Service</h1>
 
-       <div class="form-group">
-        <label for="message">Message:</label>
-        <textarea id="message" name="message" rows="4" placeholder="Type of service you need..."></textarea>
-      </div>
+        <p>
+            Professional home services at your doorstep.
+            Choose a convenient time and let us handle the rest.
+        </p>
+
+    </div>
 
 
-      <button type="submit" class="submit-btn">Conform</button>
-    </form>
-  </div>
+    <!-- MAIN AREA -->
+
+    <div class="booking-area">
+
+
+        <!-- =========================
+             LEFT FORM
+        ========================== -->
+
+        <div class="form-card">
+
+            <div class="service-heading">
+
+                <p>
+                    Get reliable plumbing support for tap leakage,
+                    pipe repair, blocked drains, bathroom fittings
+                    and other household plumbing problems.
+                </p>
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="price-row">
+
+                <span>
+                    Starting service charge
+                </span>
+
+                <span class="price">
+                    ₹299
+                </span>
+
+            </div>
+
+
+            <form id="bookingForm">
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- DATE AND TIME -->
+
+                <div class="two-column">
+
+                    <div class="form-group">
+
+                        <label>
+                            Preferred Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Time Slot
+                        </label>
+
+                        <select id="time" required>
+
+                            <option value="">
+                                Select time
+                            </option>
+
+                            <option>
+                                9:00 AM - 11:00 AM
+                            </option>
+
+                            <option>
+                                11:00 AM - 1:00 PM
+                            </option>
+
+                            <option>
+                                2:00 PM - 4:00 PM
+                            </option>
+
+                            <option>
+                                4:00 PM - 6:00 PM
+                            </option>
+
+                            <option>
+                                6:00 PM - 8:00 PM
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Service Address
+                    </label>
+
+                    <textarea
+                        id="address"
+                        placeholder="Flat / House No, Street, Area, City"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <!-- EXTRA NOTE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Additional Instructions
+                    </label>
+
+                    <textarea
+                        id="note"
+                        placeholder="Tell us anything our professional should know..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="book-btn"
+                >
+                    Confirm Booking
+                </button>
+
+
+                <!-- SUCCESS -->
+
+                <div
+                    class="success"
+                    id="success"
+                >
+                    ✓ Your booking has been confirmed!
+                    <br>
+                    Our professional will contact you shortly.
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- =========================
+             RIGHT INFORMATION
+        ========================== -->
+
+        <div class="side-card">
+
+            <h2>
+                Why book with us?
+            </h2>
+
+
+            <div class="info-box">
+
+                <div class="icon">
+                    ✓
+                </div>
+
+                <div>
+
+                    <h3>
+                        Verified Professionals
+                    </h3>
+
+                    <p>
+                        Trained and verified service professionals
+                        are available for your household needs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="icon">
+                    ★
+                </div>
+
+                <div>
+
+                    <h3>
+                        Quality Service
+                    </h3>
+
+                    <p>
+                        We focus on reliable work and a smooth
+                        service experience at your doorstep.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="icon">
+                    ₹
+                </div>
+
+                <div>
+
+                    <h3>
+                        Transparent Pricing
+                    </h3>
+
+                    <p>
+                        Know the standard service charge before
+                        confirming your booking.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <div class="icon">
+                    ⏱
+                </div>
+
+                <div>
+
+                    <h3>
+                        Convenient Time Slots
+                    </h3>
+
+                    <p>
+                        Select a time that works best for your
+                        schedule.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRUST -->
+
+            <div class="trust">
+
+                <h3>
+                    Your Solution Promise
+                </h3>
+
+                <p>
+                    ✓ Professional doorstep service
+                </p>
+
+                <p>
+                    ✓ Simple and easy booking
+                </p>
+
+                <p>
+                    ✓ Customer-focused support
+                </p>
+
+                <p>
+                    ✓ Convenient service scheduling
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        © 2026 Your Solution · Home Services Made Easy
+    </footer>
+
+</div>
+
+
+<script>
+
+    // Get today's date
+    let today = new Date();
+
+    let year = today.getFullYear();
+
+    let month = String(today.getMonth() + 1).padStart(2, "0");
+
+    let day = String(today.getDate()).padStart(2, "0");
+
+    document.getElementById("date").min =
+        year + "-" + month + "-" + day;
+
+
+    // Booking form
+    document
+        .getElementById("bookingForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            let booking = {
+
+                service:
+                    "Plumbing Repair & Fitting",
+
+                price:
+                    "₹299",
+
+                name:
+                    document.getElementById("name").value,
+
+                phone:
+                    document.getElementById("phone").value,
+
+                date:
+                    document.getElementById("date").value,
+
+                time:
+                    document.getElementById("time").value,
+
+                address:
+                    document.getElementById("address").value,
+
+                note:
+                    document.getElementById("note").value,
+
+                bookedAt:
+                    new Date().toLocaleString()
+
+            };
+
+
+            // Save booking
+            localStorage.setItem(
+                "yourSolutionBooking",
+                JSON.stringify(booking)
+            );
+
+
+            // Show confirmation
+            document.getElementById("success").style.display =
+                "block";
+
+
+            // Scroll to message
+            document.getElementById("success")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+
+            // Clear form
+            this.reset();
+
+        });
+
+</script>
+
 </body>
 </html>
