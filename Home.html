@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Repair and Installation services</title>
+  <style>
+    /* Reset some default styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #fafafa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    header .logo{
+        margin: 10px;
+        position: relative;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: blue;
+        margin-bottom: 10px;
+        position: relative;
+    }
+
+    header h1 {
+      margin: 0;
+      height: auto;
+      font-size: auto;
+      letter-spacing: 1px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section.about {
+      margin-bottom: 50px;
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption {
+      padding: 15px 20px;
+      font-weight: 150px;
+      color: #007bff;
+      text-align: center;
+      font-size: 8px;
+      background-color: #f0f8ff;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      section.about h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Your Solution</div>
+    <h1>Repairing and Installation Services</h1>
+  </header>
+
+  <main>
+    <section class="about">
+      <h2>About Our Services</h2>
+      <p>Our Repairing and Installation Services deliver reliable, professional solutions you can trust for complete peace of mind.</p>
+
+    <section class="gallery">
+      <div class="gallery-item">
+        <img src="Image2/home.jpeg" alt="Feature 1" />
+        <div class="caption">High Quality Services</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="Image2/user.jpeg" alt="Feature 2" />
+        <div class="caption">User-Friendly Design</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="Image2/secure.jpeg" alt="Feature 3" />
+        <div class="caption">Secure and Reliable</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="Image2/support.jpeg" alt="Feature 4" />
+        <div class="caption">24/7 Support</div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
